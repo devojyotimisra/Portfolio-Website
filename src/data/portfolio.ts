@@ -26,6 +26,12 @@ export interface PipelineStage {
   outcome: string
 }
 
+export interface DecisionDiffEntry {
+  area: string
+  before: string
+  after: string
+}
+
 export interface ProjectItem {
   slug: string
   category: ProjectCategory
@@ -40,6 +46,7 @@ export interface ProjectItem {
   status?: "public" | "preprint"
   metrics: ProjectMetric[]
   pipeline: PipelineStage[]
+  diffs: DecisionDiffEntry[]
   sections: ProjectSection[]
   links: ProjectLink[]
   visualType:
@@ -238,6 +245,28 @@ export const PROJECTS: ProjectItem[] = [
         outcome: "Latency cut from over 85 ms to 9.4 ms at 30+ FPS.",
       },
     ],
+    diffs: [
+      {
+        area: "Architecture",
+        before: "U-Net / Segment Anything Model (SAM)",
+        after: "Fine-tuned YOLOv26n + EMA tracker",
+      },
+      {
+        area: "Temporal lock",
+        before: "Frame-by-frame flicker on weak IR boundaries",
+        after: "100% cardiac ROI lock across 10,000+ frames",
+      },
+      {
+        area: "Temperature",
+        before: "Raw uncalibrated thermal colormap pixels",
+        after: "OCR calibration + 256-entry LUT (30+ metrics)",
+      },
+      {
+        area: "Latency",
+        before: "Over 85 ms per frame",
+        after: "9.4 ms per frame at 30+ FPS (2 concurrent streams)",
+      },
+    ],
     sections: [
       {
         heading: "The challenge",
@@ -339,6 +368,28 @@ export const PROJECTS: ProjectItem[] = [
           "Raw multi-target arrays are hard for field stakeholders to interpret quickly.",
         outcome:
           "Presented to Coforge stakeholders with paper and patent underway.",
+      },
+    ],
+    diffs: [
+      {
+        area: "Inputs",
+        before: "Ground assays or remote sensing in isolation",
+        after: "5 fused spatiotemporal inputs (13B+ tuples)",
+      },
+      {
+        area: "Architecture",
+        before: "Single-branch regressor",
+        after: "Dual-pathway Attention CNN cGAN + LSTM (64-dim)",
+      },
+      {
+        area: "Loss",
+        before: "Standard MSE (pulls rare extreme values to mean)",
+        after: "3-objective Statistical Moment Loss",
+      },
+      {
+        area: "Output",
+        before: "8 raw multi-target soil predictions",
+        after: "2-stage 0 to 100 SHI across 16,000 units",
       },
     ],
     sections: [
@@ -449,6 +500,28 @@ export const PROJECTS: ProjectItem[] = [
         outcome: "Public Hugging Face Space usable directly in a browser.",
       },
     ],
+    diffs: [
+      {
+        area: "Training data",
+        before: "Clean isolated audio stems",
+        after: "Synthetic mashups + noise + tempo perturbation",
+      },
+      {
+        area: "Backbone",
+        before: "Single spectrogram classifier",
+        after: "3-model ensemble (CNN, ResNet-18, EffNet-B2)",
+      },
+      {
+        area: "Tracking",
+        before: "Ad-hoc manual training logs",
+        after: "All runs and ablations logged in Weights & Biases",
+      },
+      {
+        area: "Delivery",
+        before: "Offline evaluation script",
+        after: "Live Gradio Space returning Top-3 confidences",
+      },
+    ],
     sections: [
       {
         heading: "Bridging the mashup domain gap",
@@ -545,6 +618,28 @@ export const PROJECTS: ProjectItem[] = [
         outcome: "Reproducible PyTorch pipeline published on Kaggle.",
       },
     ],
+    diffs: [
+      {
+        area: "Batching",
+        before: "Fixed padding across 20 to 1,632 residues",
+        after: "Length-sorted dynamic padding (7,262 sequences)",
+      },
+      {
+        area: "Architecture",
+        before: "Baseline BiRNN (0.452 macro F1)",
+        after: "BiLSTM-CNN + SE Attention (0.507 macro F1)",
+      },
+      {
+        area: "Loss",
+        before: "Standard unweighted loss",
+        after: "Weighted cross-entropy across 8 Q8 classes",
+      },
+      {
+        area: "Performance",
+        before: "0.452 baseline macro F1",
+        after: "0.507 macro F1 (+12.2% relative gain)",
+      },
+    ],
     sections: [
       {
         heading: "Modeling variable-length sequences",
@@ -633,6 +728,28 @@ export const PROJECTS: ProjectItem[] = [
         tradeoff:
           "Uncited summaries cannot be audited during forensic investigation.",
         outcome: "Natural language querying with 0 external cloud calls.",
+      },
+    ],
+    diffs: [
+      {
+        area: "Cloud deps",
+        before: "External OCR, ASR, and LLM APIs",
+        after: "0 external cloud or API dependencies",
+      },
+      {
+        area: "VRAM usage",
+        before: "All 3 models loaded simultaneously",
+        after: "3-phase load (Florence-2, Whisper, LLM) + lazy unload",
+      },
+      {
+        area: "Chunking",
+        before: "Non-overlapping splits cutting edge context",
+        after: "500-token overlapping chunks in local ChromaDB",
+      },
+      {
+        area: "Answers",
+        before: "Uncited generated summaries",
+        after: "FastAPI citations + per-segment audio retrieval",
       },
     ],
     sections: [
@@ -732,6 +849,28 @@ export const PROJECTS: ProjectItem[] = [
         tradeoff:
           "Desktop-only prototypes fail practical policing field constraints.",
         outcome: "National Grand Finalist at SIH 2024, Bhopal.",
+      },
+    ],
+    diffs: [
+      {
+        area: "Input",
+        before: "Keyword lookup requiring section numbers",
+        after: "Plain-language multilingual crime narratives",
+      },
+      {
+        area: "Inference",
+        before: "Repeated direct API lookups",
+        after: "XGBoost + Groq API with SQLite and JWT cache",
+      },
+      {
+        area: "Redundancy",
+        before: "Baseline repeated lookup queries",
+        after: "40% fewer redundant inference queries",
+      },
+      {
+        area: "Coverage",
+        before: "Static narrow section lookup",
+        after: "350+ Bharatiya Nyaya Sanhita (BNS) sections",
       },
     ],
     sections: [

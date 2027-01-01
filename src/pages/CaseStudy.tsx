@@ -5,6 +5,7 @@ import { Link, Navigate, useParams } from "react-router-dom"
 import { PROJECTS } from "@/data/portfolio"
 import { ProjectVisual } from "@/components/ProjectVisual"
 import { ArchitectureStepper } from "@/components/ArchitectureStepper"
+import { DecisionDiff } from "@/components/DecisionDiff"
 import { ContactFooter } from "@/components/ContactFooter"
 
 const ThermalLutLab = lazy(() =>
@@ -128,6 +129,10 @@ export function CaseStudy() {
 
         <div className="mt-10">
           <ArchitectureStepper stages={project.pipeline} />
+        </div>
+
+        <div className="mt-8">
+          <DecisionDiff entries={project.diffs} />
         </div>
 
         {project.slug === "cardiac-thermal-vision" && (
