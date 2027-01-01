@@ -25,7 +25,7 @@ function TabsList({
       data-slot="tabs-list"
       className={cn(
         "inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-full border border-white/8 bg-white/[0.04] p-1 text-white/55",
-        className
+        className,
       )}
       {...props}
     />
@@ -41,7 +41,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       className={cn(
         "inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap text-white/56 transition-all outline-none select-none hover:text-white/90 focus-visible:ring-2 focus-visible:ring-[#dd0e45]/50 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white/14 data-[state=active]:text-white data-[state=active]:shadow-sm cursor-pointer",
-        className
+        className,
       )}
       {...props}
     />
@@ -57,7 +57,7 @@ function TabsContent({
       data-slot="tabs-content"
       className={cn(
         "outline-none focus-visible:ring-2 focus-visible:ring-[#dd0e45]/40 rounded-2xl",
-        className
+        className,
       )}
       {...props}
     />

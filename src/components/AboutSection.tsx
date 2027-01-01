@@ -71,7 +71,6 @@ export function AboutSection() {
       </div>
 
       <div className="space-y-6">
-        {/* ROW 1 — Balanced 12-col Bio + Education */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0.9, y: 12 }}
@@ -103,12 +102,15 @@ export function AboutSection() {
             </div>
           </motion.div>
 
-          {/* Dual Education Card — generous spacing, zero header collision */}
           <motion.div
             initial={{ opacity: 0.9, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.42, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.42,
+              delay: 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="surface-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5"
           >
             <div>
@@ -158,7 +160,6 @@ export function AboutSection() {
           </motion.div>
         </div>
 
-        {/* ROW 2 — Credentials & Toolkit Card with shadcn Tabs */}
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -173,7 +174,8 @@ export function AboutSection() {
                   Credentials &amp; toolkit
                 </h3>
                 <p className="mt-1 text-[13.5px] text-zinc-400">
-                  Verified awards, national certifications, faculty references, and technical stack.
+                  Verified awards, national certifications, faculty references,
+                  and technical stack.
                 </p>
               </div>
               <TabsList aria-label="Credentials and skills">
@@ -282,7 +284,9 @@ export function AboutSection() {
                         <p className="text-[15px] font-semibold text-white">
                           {rec.name}
                         </p>
-                        <p className="text-[12.5px] text-zinc-400">{rec.role}</p>
+                        <p className="text-[12.5px] text-zinc-400">
+                          {rec.role}
+                        </p>
                         <p className="mt-0.5 font-mono text-[10px] text-zinc-500">
                           {rec.coSigner}
                         </p>
@@ -327,7 +331,6 @@ export function AboutSection() {
           </Tabs>
         </motion.div>
 
-        {/* ROW 3 - Single unified Beyond Code card with symmetric 4-up square grid */}
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -345,7 +348,9 @@ export function AboutSection() {
               </h3>
             </div>
             <p className="max-w-[46ch] text-[14px] sm:text-[14.5px] leading-[1.6] text-zinc-400 text-pretty">
-              I sing and play acoustic guitar, harmonium, and ukulele, route live effects in a DAW, and build small ESP32 hardware circuits on the side.
+              I sing and play acoustic guitar, harmonium, and ukulele, route
+              live effects in a DAW, and build small ESP32 hardware circuits on
+              the side.
             </p>
           </div>
 
@@ -373,27 +378,37 @@ export function AboutSection() {
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/[0.06] pt-4 font-mono text-[11px] text-zinc-500">
             <span>Vocals</span>
-            <span aria-hidden="true" className="text-zinc-700">·</span>
+            <span aria-hidden="true" className="text-zinc-700">
+              ·
+            </span>
             <span>Acoustic Guitar</span>
-            <span aria-hidden="true" className="text-zinc-700">·</span>
+            <span aria-hidden="true" className="text-zinc-700">
+              ·
+            </span>
             <span>Harmonium</span>
-            <span aria-hidden="true" className="text-zinc-700">·</span>
+            <span aria-hidden="true" className="text-zinc-700">
+              ·
+            </span>
             <span>Ukulele</span>
-            <span aria-hidden="true" className="text-zinc-700">·</span>
+            <span aria-hidden="true" className="text-zinc-700">
+              ·
+            </span>
             <span>DAW Mixing</span>
-            <span aria-hidden="true" className="text-zinc-700">·</span>
+            <span aria-hidden="true" className="text-zinc-700">
+              ·
+            </span>
             <span>ESP32 Circuits</span>
           </div>
         </motion.div>
       </div>
 
-      {/* Full education history dialog */}
       <Dialog open={eduOpen} onOpenChange={setEduOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Academic History</DialogTitle>
             <DialogDescription>
-              Dual undergraduate degrees alongside prior secondary education in Durgapur.
+              Dual undergraduate degrees alongside prior secondary education in
+              Durgapur.
             </DialogDescription>
           </DialogHeader>
           <div className="mt-2 space-y-3.5">

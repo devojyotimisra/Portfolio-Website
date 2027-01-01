@@ -28,7 +28,6 @@ export function ContactFooter() {
       id="contact"
       className="relative overflow-hidden border-t border-white/[0.06] bg-[#050507]"
     >
-      {/* Subtle wide horizon glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[480px] opacity-85"
@@ -47,10 +46,10 @@ export function ContactFooter() {
             Open for ambitious work.
           </h2>
           <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] sm:text-[17px] leading-[1.62] text-zinc-400">
-            Open to ML engineering roles, applied AI research internships, graduate collaborations, and ambitious technical projects.
+            Open to ML engineering roles, applied AI research internships,
+            graduate collaborations, and ambitious technical projects.
           </p>
 
-          {/* Clean, clearly spaced action buttons */}
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${PROFILE.email}`}
@@ -79,7 +78,6 @@ export function ContactFooter() {
             </button>
           </div>
 
-          {/* Crisp labeled social pills */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
             {SOCIAL_LINKS.map((item) => (
               <a
@@ -97,7 +95,6 @@ export function ContactFooter() {
           </div>
         </div>
 
-        {/* Bottom utility bar */}
         <div className="mt-20 flex items-center justify-center border-t border-white/[0.07] pt-7 text-[12.5px] text-zinc-500">
           <p className="text-center">
             © 2027 {PROFILE.name} · {PROFILE.location}

@@ -2,7 +2,11 @@ import { useState } from "react"
 import { ArrowRight, Lock } from "lucide-react"
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
-import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/portfolio"
+import {
+  PROJECTS,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/portfolio"
 import { ProjectVisual } from "@/components/ProjectVisual"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -32,7 +36,6 @@ function ProjectCard({
             : "group surface-card surface-card-hover flex h-full flex-col overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         }
       >
-        {/* Dedicated non-overlapping media frame */}
         <div
           className={
             wide
@@ -43,7 +46,6 @@ function ProjectCard({
           <ProjectVisual type={project.visualType} fill={wide} />
         </div>
 
-        {/* Clean structured body */}
         <div className="flex flex-1 flex-col p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-zinc-400">
@@ -51,7 +53,9 @@ function ProjectCard({
             </span>
             {project.badge && (
               <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] text-zinc-200">
-                {project.status === "preprint" && <Lock className="h-2.5 w-2.5" />}
+                {project.status === "preprint" && (
+                  <Lock className="h-2.5 w-2.5" />
+                )}
                 {project.badge}
               </span>
             )}
@@ -64,7 +68,6 @@ function ProjectCard({
             {project.shortDescription}
           </p>
 
-          {/* Key metrics strip in normal document flow */}
           <div className="mt-5 grid grid-cols-2 gap-2.5">
             {project.metrics.slice(0, 2).map((m) => (
               <div
@@ -81,7 +84,6 @@ function ProjectCard({
             ))}
           </div>
 
-          {/* Dedicated footer row — zero overlap at any width */}
           <div className="mt-auto pt-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
               <div className="flex flex-wrap gap-1.5">
@@ -122,7 +124,6 @@ export function WorkSection() {
       id="work"
       className="mx-auto w-full max-w-[1160px] scroll-mt-28 px-4 sm:px-6 lg:px-8"
     >
-      {/* Clean section header + shadcn filter tabs */}
       <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
@@ -132,7 +133,8 @@ export function WorkSection() {
             Systems I have built
           </h2>
           <p className="max-w-[560px] text-[15px] leading-[1.62] text-zinc-400">
-            Production research pipelines, deep learning ensembles, and offline tools designed to hold up under real constraints.
+            Production research pipelines, deep learning ensembles, and offline
+            tools designed to hold up under real constraints.
           </p>
         </div>
 
@@ -150,7 +152,6 @@ export function WorkSection() {
         </Tabs>
       </div>
 
-      {/* Featured wide card (All view) */}
       {featured && (
         <motion.article
           initial={{ opacity: 0.9, y: 14 }}
@@ -223,7 +224,6 @@ export function WorkSection() {
         </motion.article>
       )}
 
-      {/* Balanced responsive grid (odd final item spans full row cleanly) */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {gridItems.map((project, idx) => (
           <ProjectCard

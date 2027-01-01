@@ -1,4 +1,11 @@
-import { ArrowRight, FileAudio, FileImage, FileText, Scale, ShieldCheck } from "lucide-react"
+import {
+  ArrowRight,
+  FileAudio,
+  FileImage,
+  FileText,
+  Scale,
+  ShieldCheck,
+} from "lucide-react"
 import visualCardiac from "@/assets/visual-cardiac.jpg"
 import visualSoil from "@/assets/visual-soil.jpg"
 import visualMashnet from "@/assets/visual-mashnet.jpg"
@@ -42,7 +49,6 @@ export function ProjectVisual({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090d]/85 via-transparent to-[#09090d]/35"
         />
-        {/* Clean corner telemetry badges — strictly non-overlapping */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-white/12 bg-black/72 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
           <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
           YOLOv26n · EMA

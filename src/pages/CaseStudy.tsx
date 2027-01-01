@@ -97,7 +97,9 @@ export function CaseStudy() {
                 {metric.value}
               </p>
               {metric.detail && (
-                <p className="mt-2 text-[12px] text-zinc-400">{metric.detail}</p>
+                <p className="mt-2 text-[12px] text-zinc-400">
+                  {metric.detail}
+                </p>
               )}
             </div>
           ))}
@@ -107,7 +109,9 @@ export function CaseStudy() {
           <div className="mt-5 flex items-start sm:items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[13.5px] text-zinc-300">
             <Lock className="h-4 w-4 shrink-0 text-zinc-400 mt-0.5 sm:mt-0" />
             <span>
-              Full codebase and draft manuscript remain private while co-authoring the research paper and preparing the Indian patent filing.
+              Full codebase and draft manuscript remain private while
+              co-authoring the research paper and preparing the Indian patent
+              filing.
             </span>
           </div>
         )}

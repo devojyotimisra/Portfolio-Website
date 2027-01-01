@@ -12,7 +12,7 @@ import {
 
 export function ExperienceSection() {
   const [selected, setSelected] = useState<(typeof EXPERIENCE)[number] | null>(
-    null
+    null,
   )
 
   return (
@@ -29,7 +29,6 @@ export function ExperienceSection() {
         </h2>
       </div>
 
-      {/* Editorial hairline-separated changelog rows */}
       <div className="surface-card divide-y divide-white/[0.07] overflow-hidden">
         {EXPERIENCE.map((exp, idx) => (
           <motion.div

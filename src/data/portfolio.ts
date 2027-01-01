@@ -34,12 +34,7 @@ export interface ProjectItem {
   sections: ProjectSection[]
   links: ProjectLink[]
   visualType:
-    | "cardiac"
-    | "soil"
-    | "mashnet"
-    | "pronet"
-    | "pramaandarshi"
-    | "nyaayveer"
+    "cardiac" | "soil" | "mashnet" | "pronet" | "pramaandarshi" | "nyaayveer"
 }
 
 export const RESUME_URL =
@@ -76,7 +71,8 @@ export const HERO_SNAPSHOT = [
   },
   {
     label: "Researching",
-    value: "Cardiac thermal vision and soil health AI with a paper and patent underway",
+    value:
+      "Cardiac thermal vision and soil health AI with a paper and patent underway",
   },
   {
     label: "Mentoring",
@@ -102,7 +98,8 @@ export const EDUCATION = [
     period: "2023 to Current",
     degree: "B.E. (Hons) Computer Science & Eng.",
     institution: "Univ. of Burdwan",
-    fullInstitution: "University Institute of Technology, The University of Burdwan",
+    fullInstitution:
+      "University Institute of Technology, The University of Burdwan",
     score: "9.44 / 10 CGPA",
     credits: "180 credits, Dept. Rank 2 across 5 semesters (9.4+ SGPA)",
   },
@@ -184,7 +181,11 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["YOLOv26n", "PyTorch", "EMA Tracker", "PyQt6", "GLCM", "OCR"],
     status: "public",
     metrics: [
-      { label: "Segmentation mIoU", value: "96.7%", detail: "10,000+ thermal frames" },
+      {
+        label: "Segmentation mIoU",
+        value: "96.7%",
+        detail: "10,000+ thermal frames",
+      },
       { label: "Frame Latency", value: "9.4 ms", detail: "Down from >85 ms" },
       { label: "ROI Lock", value: "100%", detail: "EMA temporal smoothing" },
       { label: "Throughput", value: "30+ FPS", detail: "2 concurrent streams" },
@@ -239,10 +240,18 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["PyTorch", "Attention CNN", "cGAN", "LSTM", "Geospatial ML"],
     status: "preprint",
     metrics: [
-      { label: "Peak R² Score", value: "0.98", detail: "Across 8 soil targets" },
+      {
+        label: "Peak R² Score",
+        value: "0.98",
+        detail: "Across 8 soil targets",
+      },
       { label: "Training Corpus", value: "13B+", detail: "OpenLandMap tuples" },
       { label: "Spatial Scale", value: "16,000", detail: "Mapping units" },
-      { label: "IP Status", value: "Pending", detail: "Paper and Indian patent" },
+      {
+        label: "IP Status",
+        value: "Pending",
+        detail: "Paper and Indian patent",
+      },
     ],
     sections: [
       {
@@ -287,12 +296,31 @@ export const PROJECTS: ProjectItem[] = [
     role: "Lead ML Engineer",
     team: "DLGenAI Term Project, Best Term Project Award",
     timeline: "Jan 2026 to Apr 2026",
-    tags: ["PyTorch", "ResNet-18", "EfficientNet-B2", "Librosa", "W&B", "Gradio"],
+    tags: [
+      "PyTorch",
+      "ResNet-18",
+      "EfficientNet-B2",
+      "Librosa",
+      "W&B",
+      "Gradio",
+    ],
     status: "public",
     metrics: [
-      { label: "Ensemble Size", value: "3 Models", detail: "CNN, ResNet-18, EffNet-B2" },
-      { label: "Spectrograms", value: "128-band", detail: "Mel-frequency features" },
-      { label: "Classes", value: "10 Genres", detail: "Noisy mashup inference" },
+      {
+        label: "Ensemble Size",
+        value: "3 Models",
+        detail: "CNN, ResNet-18, EffNet-B2",
+      },
+      {
+        label: "Spectrograms",
+        value: "128-band",
+        detail: "Mel-frequency features",
+      },
+      {
+        label: "Classes",
+        value: "10 Genres",
+        detail: "Noisy mashup inference",
+      },
       { label: "Recognition", value: "Awarded", detail: "IIT Madras DLGenAI" },
     ],
     sections: [
@@ -394,8 +422,16 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: "Cloud Deps", value: "0", detail: "100% air-gapped runtime" },
       { label: "Modalities", value: "3", detail: "Image, audio, documents" },
-      { label: "Chunk Window", value: "500 tok", detail: "Overlapping context" },
-      { label: "Loading Phases", value: "3-Stage", detail: "Lazy model unloading" },
+      {
+        label: "Chunk Window",
+        value: "500 tok",
+        detail: "Overlapping context",
+      },
+      {
+        label: "Loading Phases",
+        value: "3-Stage",
+        detail: "Lazy model unloading",
+      },
     ],
     sections: [
       {
@@ -442,9 +478,21 @@ export const PROJECTS: ProjectItem[] = [
     status: "public",
     metrics: [
       { label: "BNS Coverage", value: "350+", detail: "Legal sections mapped" },
-      { label: "Query Reduction", value: "-40%", detail: "SQLite and JWT caching" },
-      { label: "Recognition", value: "Finalist", detail: "7th SIH Grand Finale" },
-      { label: "Evaluations", value: "3 Rounds", detail: "36-hr on-site defense" },
+      {
+        label: "Query Reduction",
+        value: "-40%",
+        detail: "SQLite and JWT caching",
+      },
+      {
+        label: "Recognition",
+        value: "Finalist",
+        detail: "7th SIH Grand Finale",
+      },
+      {
+        label: "Evaluations",
+        value: "3 Rounds",
+        detail: "36-hr on-site defense",
+      },
     ],
     sections: [
       {
@@ -612,7 +660,17 @@ export const RECOMMENDATIONS = [
 export const SKILL_GROUPS = [
   {
     category: "Languages",
-    items: ["Python", "C++", "C", "Java", "JavaScript", "SQL", "Dart", "Go", "Bash"],
+    items: [
+      "Python",
+      "C++",
+      "C",
+      "Java",
+      "JavaScript",
+      "SQL",
+      "Dart",
+      "Go",
+      "Bash",
+    ],
   },
   {
     category: "Deep Learning & AI",

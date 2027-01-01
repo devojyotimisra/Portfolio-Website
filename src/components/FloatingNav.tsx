@@ -67,7 +67,7 @@ export function FloatingNav() {
 
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    id: SectionId
+    id: SectionId,
   ) => {
     e.preventDefault()
     setMenuOpen(false)
@@ -89,7 +89,6 @@ export function FloatingNav() {
         aria-label="Primary navigation"
         className="nav-dock pointer-events-auto flex h-[54px] sm:h-[58px] w-full max-w-[660px] items-center justify-between gap-2 rounded-full pl-3 pr-2 sm:pl-4 sm:pr-2.5"
       >
-        {/* Monogram mark */}
         <a
           href="/#hero"
           onClick={(e) => handleSectionClick(e, "hero")}
@@ -125,7 +124,6 @@ export function FloatingNav() {
           </span>
         </a>
 
-        {/* Desktop links with Framer Motion active pill */}
         <div className="hidden md:flex items-center gap-0.5">
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id
@@ -136,7 +134,7 @@ export function FloatingNav() {
                 onClick={(e) => handleSectionClick(e, item.id)}
                 className={cn(
                   "relative rounded-full px-3.5 py-2 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200",
-                  isActive ? "text-white" : "text-zinc-400 hover:text-white"
+                  isActive ? "text-white" : "text-zinc-400 hover:text-white",
                 )}
               >
                 {isActive && (
@@ -152,7 +150,6 @@ export function FloatingNav() {
           })}
         </div>
 
-        {/* Right actions */}
         <div className="flex items-center gap-1.5 shrink-0">
           <a
             href={RESUME_URL}
@@ -164,7 +161,6 @@ export function FloatingNav() {
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
 
-          {/* Mobile Drawer Trigger (keeps 360px phones uncramped with 40px+ targets) */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <button
@@ -198,7 +194,7 @@ export function FloatingNav() {
                       "flex h-12 items-center justify-between rounded-2xl px-4 text-[15px] font-medium transition-colors",
                       active === item.id
                         ? "bg-white/12 text-white border border-white/10"
-                        : "text-zinc-300 hover:bg-white/6 hover:text-white"
+                        : "text-zinc-300 hover:bg-white/6 hover:text-white",
                     )}
                   >
                     <span>{item.label}</span>
