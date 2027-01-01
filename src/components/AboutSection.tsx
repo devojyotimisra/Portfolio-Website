@@ -4,9 +4,7 @@ import {
   ArrowUpRight,
   Award,
   BadgeCheck,
-  Check,
   Code2,
-  Link2,
   Mail,
   Quote,
 } from "lucide-react"
@@ -61,7 +59,6 @@ const VALID_TABS = ["honors", "certs", "refs", "stack"]
 
 export function AboutSection() {
   const [eduOpen, setEduOpen] = useState(false)
-  const [linkCopied, setLinkCopied] = useState(false)
   const [searchParams, setSearchParams] = useSearchParams()
 
   const rawTab = searchParams.get("tab")
@@ -72,19 +69,6 @@ export function AboutSection() {
     if (value === "honors") next.delete("tab")
     else next.set("tab", value)
     setSearchParams(next, { replace: true })
-  }
-
-  const copyTabLink = async () => {
-    const url = new URL(window.location.href)
-    url.searchParams.set("tab", activeTab)
-    url.hash = "about"
-    try {
-      await navigator.clipboard.writeText(url.toString())
-      setLinkCopied(true)
-      window.setTimeout(() => setLinkCopied(false), 1800)
-    } catch {
-      return
-    }
   }
 
   return (
@@ -213,44 +197,24 @@ export function AboutSection() {
                   and technical stack.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <TabsList aria-label="Credentials and skills">
-                  <TabsTrigger value="honors">
-                    <Award className="h-3.5 w-3.5" />
-                    Honors
-                  </TabsTrigger>
-                  <TabsTrigger value="certs">
-                    <BadgeCheck className="h-3.5 w-3.5" />
-                    Certs
-                  </TabsTrigger>
-                  <TabsTrigger value="refs">
-                    <Quote className="h-3.5 w-3.5" />
-                    Refs
-                  </TabsTrigger>
-                  <TabsTrigger value="stack">
-                    <Code2 className="h-3.5 w-3.5" />
-                    Stack
-                  </TabsTrigger>
-                </TabsList>
-                <button
-                  type="button"
-                  onClick={copyTabLink}
-                  aria-label="Copy link to current tab"
-                  className="btn-ghost inline-flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10.5px] cursor-pointer"
-                >
-                  {linkCopied ? (
-                    <>
-                      <Check className="h-3 w-3 text-emerald-400" />
-                      <span className="text-emerald-300">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Link2 className="h-3 w-3" />
-                      <span>Share tab</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              <TabsList aria-label="Credentials and skills">
+                <TabsTrigger value="honors">
+                  <Award className="h-3.5 w-3.5" />
+                  Honors
+                </TabsTrigger>
+                <TabsTrigger value="certs">
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                  Certs
+                </TabsTrigger>
+                <TabsTrigger value="refs">
+                  <Quote className="h-3.5 w-3.5" />
+                  Refs
+                </TabsTrigger>
+                <TabsTrigger value="stack">
+                  <Code2 className="h-3.5 w-3.5" />
+                  Stack
+                </TabsTrigger>
+              </TabsList>
             </div>
 
             <TabsContent value="honors" className="pt-2">

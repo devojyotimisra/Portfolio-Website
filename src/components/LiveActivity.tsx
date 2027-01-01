@@ -181,22 +181,11 @@ export function LiveActivity() {
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {status === "ready" && data && (
-            <span className="font-mono text-[10.5px] text-zinc-500">
-              Synced {relativeTime(new Date(data.updatedAt).toISOString())}
-            </span>
-          )}
-          <a
-            href={PROFILE.socials.github}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-ghost inline-flex h-8 items-center gap-1 rounded-full px-3 font-mono text-[11px]"
-          >
-            GitHub
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-        </div>
+        {status === "ready" && data && (
+          <span className="font-mono text-[10.5px] text-zinc-500">
+            Synced {relativeTime(new Date(data.updatedAt).toISOString())}
+          </span>
+        )}
       </div>
 
       <div className="space-y-4">
