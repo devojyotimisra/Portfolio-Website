@@ -203,34 +203,62 @@ export function ThermalLutLab() {
 
   return (
     <div className="surface-card space-y-5 p-5 sm:p-7">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-rose-300">
             Interactive Lab · Client-Side Canvas
           </p>
           <h3 className="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-white">
             256-entry thermal LUT &amp; texture inspector
           </h3>
-          <p className="mt-1 text-[13.5px] text-zinc-400">
+          <p className="mt-1 max-w-[52ch] text-[13.5px] text-zinc-400">
             Illustrative thermal field mapped through a real 256-entry lookup
             table. Move or tap on the canvas to read calibrated temperature.
           </p>
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap shrink-0 gap-1.5">
-          {(["ironbow", "inferno", "gray"] as LutMode[]).map((mode) => (
+        <div
+          role="group"
+          aria-label="Thermal colormap selector"
+          className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-white/8 bg-white/[0.04] p-1"
+        >
+          {(
+            [
+              {
+                mode: "ironbow" as LutMode,
+                label: "Ironbow",
+                swatch: "linear-gradient(135deg,#3a0c6c,#c61c4c,#fa9422)",
+              },
+              {
+                mode: "inferno" as LutMode,
+                label: "Inferno",
+                swatch: "linear-gradient(135deg,#57106e,#bc3754,#fcffa4)",
+              },
+              {
+                mode: "gray" as LutMode,
+                label: "Gray",
+                swatch: "linear-gradient(135deg,#18181b,#f4f4f6)",
+              },
+            ] as const
+          ).map(({ mode, label, swatch }) => (
             <button
               key={mode}
               type="button"
+              aria-pressed={lutMode === mode}
               onClick={() => setLutMode(mode)}
               className={cn(
-                "h-8 rounded-full px-3.5 text-[12px] font-medium capitalize transition-colors cursor-pointer",
+                "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12px] font-medium transition-colors cursor-pointer",
                 lutMode === mode
-                  ? "bg-white text-zinc-950"
-                  : "border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]",
+                  ? "bg-white/14 text-white shadow-sm"
+                  : "text-white/56 hover:text-white/90",
               )}
             >
-              {mode}
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/20"
+                style={{ background: swatch }}
+              />
+              {label}
             </button>
           ))}
         </div>
@@ -275,7 +303,7 @@ export function ThermalLutLab() {
                   if (next >= maxC - 4) setMaxC(next + 4)
                 }}
                 aria-label="Minimum temperature calibration"
-                className="w-full accent-rose-500 cursor-pointer"
+                className="range-slider"
               />
             </div>
 
@@ -295,21 +323,30 @@ export function ThermalLutLab() {
                   if (next <= minC + 4) setMinC(next - 4)
                 }}
                 aria-label="Maximum temperature calibration"
-                className="w-full accent-rose-500 cursor-pointer"
+                className="range-slider"
               />
             </div>
 
-            <div
-              className="h-2.5 w-full rounded-full border border-white/10"
-              style={{
-                background:
-                  lutMode === "ironbow"
-                    ? "linear-gradient(to right, #06040e, #3a0c6c, #c61c4c, #fa9422, #fff8c6)"
-                    : lutMode === "inferno"
-                      ? "linear-gradient(to right, #020208, #57106e, #bc3754, #f98e09, #fcffa4)"
-                      : "linear-gradient(to right, #08080a, #f4f4f6)",
-              }}
-            />
+            <div className="space-y-1.5 pt-1">
+              <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+                <span>{minC} °C</span>
+                <span className="uppercase tracking-wider">
+                  LUT Scale (0 to 255)
+                </span>
+                <span>{maxC} °C</span>
+              </div>
+              <div
+                className="h-2 w-full overflow-hidden rounded-full ring-1 ring-inset ring-white/10"
+                style={{
+                  background:
+                    lutMode === "ironbow"
+                      ? "linear-gradient(to right, #06040e, #3a0c6c, #c61c4c, #fa9422, #fff8c6)"
+                      : lutMode === "inferno"
+                        ? "linear-gradient(to right, #020208, #57106e, #bc3754, #f98e09, #fcffa4)"
+                        : "linear-gradient(to right, #08080a, #f4f4f6)",
+                }}
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">

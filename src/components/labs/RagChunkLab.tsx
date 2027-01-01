@@ -152,7 +152,7 @@ export function RagChunkLab() {
                 value={chunkSize}
                 onChange={(e) => setChunkSize(Number(e.target.value))}
                 aria-label="Chunk size in tokens"
-                className="w-full accent-amber-400 cursor-pointer"
+                className="range-slider"
               />
             </div>
 
@@ -169,7 +169,7 @@ export function RagChunkLab() {
                 value={safeOverlap}
                 onChange={(e) => setOverlap(Number(e.target.value))}
                 aria-label="Overlap size in tokens"
-                className="w-full accent-amber-400 cursor-pointer"
+                className="range-slider"
               />
             </div>
           </div>
