@@ -22,7 +22,6 @@ interface GhSnapshot {
 }
 
 const CACHE_KEY = "dm_github_snapshot_v1"
-const STALE_AFTER_MS = 5 * 60 * 1000
 
 const LANG_COLORS: Record<string, string> = {
   Python: "bg-sky-400",
@@ -58,17 +57,15 @@ function readCache(): GhSnapshot | null {
   }
 }
 
-function isStale(snap: GhSnapshot | null): boolean {
-  if (!snap) return true
-  return Date.now() - snap.updatedAt >= STALE_AFTER_MS
-}
-
 async function fetchGithubSnapshot(signal?: AbortSignal): Promise<GhSnapshot> {
   const [userRes, reposRes] = await Promise.all([
-    fetch("https://api.github.com/users/devojyotimisra", { signal }),
+    fetch("https://api.github.com/users/devojyotimisra", {
+      signal,
+      cache: "no-store",
+    }),
     fetch(
       "https://api.github.com/users/devojyotimisra/repos?sort=pushed&per_page=20",
-      { signal },
+      { signal, cache: "no-store" },
     ),
   ])
 
@@ -127,8 +124,8 @@ export function LiveActivity() {
     let cancelled = false
     let activeCtrl: AbortController | null = null
 
-    const revalidate = () => {
-      if (cancelled || !isStale(readCache())) return
+    const sync = () => {
+      if (cancelled) return
       activeCtrl?.abort()
       const ctrl = new AbortController()
       activeCtrl = ctrl
@@ -151,12 +148,12 @@ export function LiveActivity() {
         })
     }
 
-    revalidate()
+    sync()
 
     const onVisibility = () => {
-      if (document.visibilityState === "visible") revalidate()
+      if (document.visibilityState === "visible") sync()
     }
-    const onOnline = () => revalidate()
+    const onOnline = () => sync()
 
     document.addEventListener("visibilitychange", onVisibility)
     window.addEventListener("online", onOnline)
