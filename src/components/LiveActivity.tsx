@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { ArrowUpRight, GitBranch, RefreshCw } from "lucide-react"
+import { ArrowUpRight, GitBranch } from "lucide-react"
 import { PROFILE } from "@/data/portfolio"
 
 interface GhRepo {
@@ -22,7 +22,7 @@ interface GhSnapshot {
 }
 
 const CACHE_KEY = "dm_github_snapshot_v1"
-const CACHE_TTL_MS = 30 * 60 * 1000
+const STALE_AFTER_MS = 5 * 60 * 1000
 
 const LANG_COLORS: Record<string, string> = {
   Python: "bg-sky-400",
@@ -52,12 +52,15 @@ function readCache(): GhSnapshot | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as GhSnapshot
-    if (Date.now() - parsed.updatedAt < CACHE_TTL_MS) return parsed
-    return null
+    return JSON.parse(raw) as GhSnapshot
   } catch {
     return null
   }
+}
+
+function isStale(snap: GhSnapshot | null): boolean {
+  if (!snap) return true
+  return Date.now() - snap.updatedAt >= STALE_AFTER_MS
 }
 
 async function fetchGithubSnapshot(signal?: AbortSignal): Promise<GhSnapshot> {
@@ -120,47 +123,49 @@ export function LiveActivity() {
     () => (readCache() ? "ready" : "loading"),
   )
 
-  const handleRefresh = async () => {
-    setStatus("loading")
-    const ctrl = new AbortController()
-    const timer = window.setTimeout(() => ctrl.abort(), 6500)
-    try {
-      const snapshot = await fetchGithubSnapshot(ctrl.signal)
-      setData(snapshot)
-      setStatus("ready")
-    } catch {
-      setStatus("error")
-    } finally {
-      window.clearTimeout(timer)
-    }
-  }
-
   useEffect(() => {
-    if (readCache()) return
-    const ctrl = new AbortController()
-    const timer = window.setTimeout(() => ctrl.abort(), 6500)
     let cancelled = false
+    let activeCtrl: AbortController | null = null
 
-    fetchGithubSnapshot(ctrl.signal)
-      .then((snapshot) => {
-        if (!cancelled) {
-          setData(snapshot)
-          setStatus("ready")
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setStatus("error")
-        }
-      })
-      .finally(() => {
-        window.clearTimeout(timer)
-      })
+    const revalidate = () => {
+      if (cancelled || !isStale(readCache())) return
+      activeCtrl?.abort()
+      const ctrl = new AbortController()
+      activeCtrl = ctrl
+      const timer = window.setTimeout(() => ctrl.abort(), 6500)
+
+      fetchGithubSnapshot(ctrl.signal)
+        .then((snapshot) => {
+          if (!cancelled) {
+            setData(snapshot)
+            setStatus("ready")
+          }
+        })
+        .catch(() => {
+          if (!cancelled && !readCache()) {
+            setStatus("error")
+          }
+        })
+        .finally(() => {
+          window.clearTimeout(timer)
+        })
+    }
+
+    revalidate()
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") revalidate()
+    }
+    const onOnline = () => revalidate()
+
+    document.addEventListener("visibilitychange", onVisibility)
+    window.addEventListener("online", onOnline)
 
     return () => {
       cancelled = true
-      ctrl.abort()
-      window.clearTimeout(timer)
+      activeCtrl?.abort()
+      document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("online", onOnline)
     }
   }, [])
 
@@ -176,18 +181,12 @@ export function LiveActivity() {
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void handleRefresh()}
-            disabled={status === "loading"}
-            className="btn-ghost inline-flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[11px] disabled:opacity-50 cursor-pointer"
-          >
-            <RefreshCw
-              className={`h-3 w-3 ${status === "loading" ? "animate-spin" : ""}`}
-            />
-            {status === "ready" ? "Cached · Refresh" : "Refresh"}
-          </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {status === "ready" && data && (
+            <span className="font-mono text-[10.5px] text-zinc-500">
+              Synced {relativeTime(new Date(data.updatedAt).toISOString())}
+            </span>
+          )}
           <a
             href={PROFILE.socials.github}
             target="_blank"
