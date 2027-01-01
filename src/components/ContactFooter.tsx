@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { ArrowUpRight, Check, Code2, Copy, Mail } from "lucide-react"
+import { RuntimeDiagnostics } from "@/components/RuntimeDiagnostics"
 import { PROFILE } from "@/data/portfolio"
 
 const SOCIAL_LINKS = [
@@ -95,10 +96,11 @@ export function ContactFooter() {
           </div>
         </div>
 
-        <div className="mt-20 flex items-center justify-center border-t border-white/[0.07] pt-7 text-[12.5px] text-zinc-500">
-          <p className="text-center">
+        <div className="mt-20 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/[0.07] pt-7 text-[12.5px] text-zinc-500">
+          <p className="text-center sm:text-left">
             © 2027 {PROFILE.name} · {PROFILE.location}
           </p>
+          <RuntimeDiagnostics />
         </div>
       </div>
     </footer>

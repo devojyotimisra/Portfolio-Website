@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { useLocation } from "react-router-dom"
-import profilePic from "@/assets/profile-pic.jpg"
+import profilePic from "@/assets/profile-pic.webp"
 import { WorkSection } from "@/components/WorkSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
 import { AboutSection } from "@/components/AboutSection"
@@ -118,6 +118,8 @@ export function PortfolioHome() {
                 <img
                   src={profilePic}
                   alt="Devojyoti Misra"
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-center"
                 />
               </div>

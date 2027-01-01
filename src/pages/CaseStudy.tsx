@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react"
 import { Link, Navigate, useParams } from "react-router-dom"
 import { PROJECTS } from "@/data/portfolio"
 import { ProjectVisual } from "@/components/ProjectVisual"
+import { ArchitectureStepper } from "@/components/ArchitectureStepper"
 import { ContactFooter } from "@/components/ContactFooter"
 
 const ThermalLutLab = lazy(() =>
@@ -123,6 +124,10 @@ export function CaseStudy() {
               )}
             </div>
           ))}
+        </div>
+
+        <div className="mt-10">
+          <ArchitectureStepper stages={project.pipeline} />
         </div>
 
         {project.slug === "cardiac-thermal-vision" && (

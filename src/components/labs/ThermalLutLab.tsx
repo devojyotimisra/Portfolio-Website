@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import visualCardiac from "@/assets/visual-cardiac.jpg"
+import visualCardiac from "@/assets/visual-cardiac.webp"
 import { cn } from "@/lib/utils"
 
 type LutMode = "ironbow" | "inferno" | "gray"

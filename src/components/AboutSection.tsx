@@ -11,10 +11,10 @@ import {
   Quote,
 } from "lucide-react"
 import { useSearchParams } from "react-router-dom"
-import hobbyGuitar from "@/assets/hobby-guitar.jpg"
-import hobbyUkulele from "@/assets/hobby-ukulele.jpg"
-import hobbyDaw from "@/assets/hobby-daw.jpg"
-import hobbyEsp32 from "@/assets/hobby-esp32.jpg"
+import hobbyGuitar from "@/assets/hobby-guitar.webp"
+import hobbyUkulele from "@/assets/hobby-ukulele.webp"
+import hobbyDaw from "@/assets/hobby-daw.webp"
+import hobbyEsp32 from "@/assets/hobby-esp32.webp"
 import { LiveActivity } from "@/components/LiveActivity"
 import {
   CERTIFICATIONS,
@@ -418,6 +418,8 @@ export function AboutSection() {
                   <img
                     src={item.src}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>

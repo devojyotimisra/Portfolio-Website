@@ -18,6 +18,14 @@ export interface ProjectLink {
   kind: "github" | "demo" | "kaggle" | "huggingface" | "email"
 }
 
+export interface PipelineStage {
+  kind: string
+  label: string
+  choice: string
+  tradeoff: string
+  outcome: string
+}
+
 export interface ProjectItem {
   slug: string
   category: ProjectCategory
@@ -31,6 +39,7 @@ export interface ProjectItem {
   tags: string[]
   status?: "public" | "preprint"
   metrics: ProjectMetric[]
+  pipeline: PipelineStage[]
   sections: ProjectSection[]
   links: ProjectLink[]
   visualType:
@@ -190,6 +199,45 @@ export const PROJECTS: ProjectItem[] = [
       { label: "ROI Lock", value: "100%", detail: "EMA temporal smoothing" },
       { label: "Throughput", value: "30+ FPS", detail: "2 concurrent streams" },
     ],
+    pipeline: [
+      {
+        kind: "Data",
+        label: "Semi-supervised IR dataset",
+        choice:
+          "Built 10,000+ annotated ex vivo heart thermal frames from scratch.",
+        tradeoff:
+          "Manual labeling alone was slow under weak tissue boundaries and continuous heat drift.",
+        outcome: "Clean training corpus handling motion and cooling shifts.",
+      },
+      {
+        kind: "Model",
+        label: "YOLOv26n + EMA tracker",
+        choice:
+          "Fine-tuned YOLOv26n instance segmentation paired with an Exponential Moving Average tracker.",
+        tradeoff:
+          "Benchmarked against U-Net and Segment Anything Model (SAM) where temporal flicker and speed fell short for dual-stream feeds.",
+        outcome: "96.7% mIoU and 100% cardiac ROI lock across 10,000+ frames.",
+      },
+      {
+        kind: "Telemetry",
+        label: "OCR + 256-entry LUT",
+        choice:
+          "OCR-calibrated temperature mapping backed by a 256-entry lookup table and GLCM features.",
+        tradeoff:
+          "Raw colormap pixels cannot yield reliable Celsius gradients directly without scale recovery.",
+        outcome:
+          "30+ thermal and texture metrics feeding the Organ Viability Index.",
+      },
+      {
+        kind: "Runtime",
+        label: "Multi-threaded PyQt6 UI",
+        choice:
+          "Asynchronous I/O and multiprocessing across two concurrent video streams.",
+        tradeoff:
+          "Single-threaded inference blocked the clinical interface past 85 ms per frame.",
+        outcome: "Latency cut from over 85 ms to 9.4 ms at 30+ FPS.",
+      },
+    ],
     sections: [
       {
         heading: "The challenge",
@@ -251,6 +299,46 @@ export const PROJECTS: ProjectItem[] = [
         label: "IP Status",
         value: "Pending",
         detail: "Paper and Indian patent",
+      },
+    ],
+    pipeline: [
+      {
+        kind: "Input",
+        label: "OpenLandMap fusion",
+        choice:
+          "Fused 5 raw spatiotemporal inputs with ground-truth soil assays across 13B+ tuples.",
+        tradeoff:
+          "Sparse ground assays alone cannot generalize smoothly across heterogeneous regions.",
+        outcome: "16,000 spatial mapping units ready for joint modeling.",
+      },
+      {
+        kind: "Model",
+        label: "Attention CNN cGAN + LSTM",
+        choice:
+          "Dual-pathway Attention CNN inside a cGAN paired with a temporal LSTM and 64-dim latent space.",
+        tradeoff:
+          "Single-branch regressors miss either spatial autocorrelation or seasonal shifts.",
+        outcome:
+          "Joint spatiotemporal representations reaching peak R² of 0.98.",
+      },
+      {
+        kind: "Loss",
+        label: "Statistical Moment Loss",
+        choice:
+          "Custom 3-objective PyTorch hybrid loss enforcing statistical variance across 8 targets.",
+        tradeoff:
+          "Standard MSE collapsed predictions toward the mean and erased rare extreme soil values.",
+        outcome: "Mode collapse stopped with pedologically consistent tails.",
+      },
+      {
+        kind: "Output",
+        label: "2-stage Soil Health Index",
+        choice:
+          "Two-stage predictive pipeline mapped to a 0 to 100 Soil Health Index web interface.",
+        tradeoff:
+          "Raw multi-target arrays are hard for field stakeholders to interpret quickly.",
+        outcome:
+          "Presented to Coforge stakeholders with paper and patent underway.",
       },
     ],
     sections: [
@@ -323,6 +411,44 @@ export const PROJECTS: ProjectItem[] = [
       },
       { label: "Recognition", value: "Awarded", detail: "IIT Madras DLGenAI" },
     ],
+    pipeline: [
+      {
+        kind: "Audio",
+        label: "128-band mel + augmentation",
+        choice:
+          "Extracted 128-band mel spectrograms with synthetic mashups, noise injection, and tempo perturbation.",
+        tradeoff:
+          "Clean isolated stems alone degrade sharply when tested on overlapping noisy mashups.",
+        outcome: "Bridged training-to-test distribution gap across 10 genres.",
+      },
+      {
+        kind: "Model",
+        label: "3-model vision ensemble",
+        choice:
+          "Combined a custom CNN, ResNet-18, and Hybrid EfficientNet-B2 over spectrogram images.",
+        tradeoff:
+          "Any single backbone underfits either fine local harmonics or broader rhythmic structure.",
+        outcome: "Stronger generalization logged systematically via W&B.",
+      },
+      {
+        kind: "Eval",
+        label: "W&B ablations",
+        choice:
+          "Tracked every run, augmentation experiment, and validation metric in Weights & Biases.",
+        tradeoff:
+          "Ad-hoc scripts make multi-model ensemble weighting impossible to reproduce cleanly.",
+        outcome: "Awarded Best Term Project in IIT Madras DLGenAI.",
+      },
+      {
+        kind: "Deploy",
+        label: "Gradio Space",
+        choice:
+          "Shipped live Gradio inference returning top-3 genre predictions with confidence scores.",
+        tradeoff:
+          "Notebook-only evaluation leaves real uploaded audio untested.",
+        outcome: "Public Hugging Face Space usable directly in a browser.",
+      },
+    ],
     sections: [
       {
         heading: "Bridging the mashup domain gap",
@@ -381,6 +507,44 @@ export const PROJECTS: ProjectItem[] = [
       { label: "Sequences", value: "7,262", detail: "20 to 1,632 residues" },
       { label: "Targets", value: "Q8 & Q3", detail: "Multi-task prediction" },
     ],
+    pipeline: [
+      {
+        kind: "Data",
+        label: "Length-sorted batching",
+        choice:
+          "Dynamic padding with a 90/10 split across 7,262 sorted protein sequences (20 to 1,632 residues).",
+        tradeoff:
+          "Fixed padding wastes compute on short chains or truncates long sequences past the mean of 242.",
+        outcome: "Zero truncation and clean GPU batch utilization.",
+      },
+      {
+        kind: "Model",
+        label: "BiLSTM-CNN + SE Attention",
+        choice:
+          "Hybrid local motif convolutions with bidirectional LSTM context and Squeeze-and-Excitation attention.",
+        tradeoff:
+          "Baseline BiRNN (0.452 macro F1) lacked local motif filters and adaptive channel weighting.",
+        outcome: "Macro F1 improved to 0.507 (+12.2% relative gain).",
+      },
+      {
+        kind: "Loss",
+        label: "Weighted cross-entropy",
+        choice:
+          "Class-weighted cross-entropy loss across all 8 imbalanced Q8 structural states.",
+        tradeoff:
+          "Unweighted loss favors common helices and sheets while collapsing rare fold classes.",
+        outcome: "Stable multi-task convergence on both Q8 and Q3 heads.",
+      },
+      {
+        kind: "Output",
+        label: "Multi-task Q8 & Q3",
+        choice:
+          "Joint prediction of 8-state and 3-state secondary structures directly from raw amino acid strings.",
+        tradeoff:
+          "Training separate single-task pipelines doubles compute and misses shared structural cues.",
+        outcome: "Reproducible PyTorch pipeline published on Kaggle.",
+      },
+    ],
     sections: [
       {
         heading: "Modeling variable-length sequences",
@@ -431,6 +595,44 @@ export const PROJECTS: ProjectItem[] = [
         label: "Loading Phases",
         value: "3-Stage",
         detail: "Lazy model unloading",
+      },
+    ],
+    pipeline: [
+      {
+        kind: "Ingest",
+        label: "3-modality UFDR parsing",
+        choice:
+          "Paired Florence-2 (OCR and captioning) with Whisper (audio transcription) across local evidence dumps.",
+        tradeoff:
+          "Cloud OCR and ASR APIs violate strict air-gapped forensic custody requirements.",
+        outcome: "Images, audio, and documents normalized offline.",
+      },
+      {
+        kind: "Memory",
+        label: "3-phase lazy loading",
+        choice:
+          "Sequential lifecycle loading Florence-2, Whisper, and the local LLM with lazy unloading.",
+        tradeoff:
+          "Keeping all three models resident simultaneously exceeds practical workstation VRAM limits.",
+        outcome: "Air-gapped execution on realistic local hardware.",
+      },
+      {
+        kind: "Index",
+        label: "500-tok overlap + ChromaDB",
+        choice:
+          "Split indexed documents and transcripts into 500-token overlapping chunks inside local ChromaDB.",
+        tradeoff:
+          "Hard non-overlapping splits sever names, dates, and context right across chunk edges.",
+        outcome: "Intact boundary context and stronger semantic recall.",
+      },
+      {
+        kind: "Serve",
+        label: "Offline FastAPI + citations",
+        choice:
+          "End-to-end offline FastAPI backend with per-segment audio retrieval and cited LLM answers.",
+        tradeoff:
+          "Uncited summaries cannot be audited during forensic investigation.",
+        outcome: "Natural language querying with 0 external cloud calls.",
       },
     ],
     sections: [
@@ -492,6 +694,44 @@ export const PROJECTS: ProjectItem[] = [
         label: "Evaluations",
         value: "3 Rounds",
         detail: "36-hr on-site defense",
+      },
+    ],
+    pipeline: [
+      {
+        kind: "Input",
+        label: "Multilingual narrative",
+        choice:
+          "Accepted plain-language crime descriptions for Madhya Pradesh Police (SIH1786).",
+        tradeoff:
+          "Rigid keyword search misses informal and multilingual incident descriptions.",
+        outcome: "Direct mapping without memorizing legal section numbers.",
+      },
+      {
+        kind: "Classify",
+        label: "XGBoost + Groq API",
+        choice:
+          "Lightweight XGBoost classifier paired with Groq inference APIs for structured section lookup.",
+        tradeoff:
+          "Heavy local LLMs were impractical for low-latency mobile lookups during live jury demos.",
+        outcome: "Accurate routing across 350+ BNS legal sections.",
+      },
+      {
+        kind: "Cache",
+        label: "SQLite + JWT caching",
+        choice:
+          "Added local SQLite persistence and JWT caching layer in front of live inference.",
+        tradeoff:
+          "Repeated queries waste API budget and stall field devices on flaky networks.",
+        outcome: "40% fewer redundant inference queries.",
+      },
+      {
+        kind: "Client",
+        label: "React Native defense",
+        choice:
+          "Mobile-ready React Native app built and defended across 3 jury evaluation rounds in 36 hours.",
+        tradeoff:
+          "Desktop-only prototypes fail practical policing field constraints.",
+        outcome: "National Grand Finalist at SIH 2024, Bhopal.",
       },
     ],
     sections: [

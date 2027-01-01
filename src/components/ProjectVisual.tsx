@@ -6,10 +6,10 @@ import {
   Scale,
   ShieldCheck,
 } from "lucide-react"
-import visualCardiac from "@/assets/visual-cardiac.jpg"
-import visualSoil from "@/assets/visual-soil.jpg"
-import visualMashnet from "@/assets/visual-mashnet.jpg"
-import visualPronet from "@/assets/visual-pronet.jpg"
+import visualCardiac from "@/assets/visual-cardiac.webp"
+import visualSoil from "@/assets/visual-soil.webp"
+import visualMashnet from "@/assets/visual-mashnet.webp"
+import visualPronet from "@/assets/visual-pronet.webp"
 import type { ProjectItem } from "@/data/portfolio"
 
 interface ProjectVisualProps {
@@ -39,6 +39,8 @@ export function ProjectVisual({
         <img
           src={visualCardiac}
           alt="Ex vivo heart infrared thermal segmentation visualization"
+          loading={isHero ? "eager" : "lazy"}
+          decoding="async"
           className={
             isHero
               ? "h-full w-full object-contain sm:object-cover object-center"
@@ -72,6 +74,8 @@ export function ProjectVisual({
         <img
           src={visualSoil}
           alt="3D stratified geospatial elevation model representing soil property targets"
+          loading={isHero ? "eager" : "lazy"}
+          decoding="async"
           className={
             isHero
               ? "h-[320px] sm:h-[440px] w-full object-cover object-center"
@@ -101,6 +105,8 @@ export function ProjectVisual({
         <img
           src={visualMashnet}
           alt="Glowing 128-band audio mel-spectrogram wave"
+          loading={isHero ? "eager" : "lazy"}
+          decoding="async"
           className={
             isHero
               ? "h-[280px] sm:h-[380px] w-full object-cover object-center"
@@ -130,6 +136,8 @@ export function ProjectVisual({
         <img
           src={visualPronet}
           alt="3D folded protein secondary structure alpha helices and beta sheets"
+          loading={isHero ? "eager" : "lazy"}
+          decoding="async"
           className={
             isHero
               ? "h-[300px] sm:h-[400px] w-full object-cover object-center"
