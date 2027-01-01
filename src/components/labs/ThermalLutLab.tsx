@@ -224,40 +224,23 @@ export function ThermalLutLab() {
         >
           {(
             [
-              {
-                mode: "ironbow" as LutMode,
-                label: "Ironbow",
-                swatch: "linear-gradient(135deg,#3a0c6c,#c61c4c,#fa9422)",
-              },
-              {
-                mode: "inferno" as LutMode,
-                label: "Inferno",
-                swatch: "linear-gradient(135deg,#57106e,#bc3754,#fcffa4)",
-              },
-              {
-                mode: "gray" as LutMode,
-                label: "Gray",
-                swatch: "linear-gradient(135deg,#18181b,#f4f4f6)",
-              },
+              { mode: "ironbow" as LutMode, label: "Ironbow" },
+              { mode: "inferno" as LutMode, label: "Inferno" },
+              { mode: "gray" as LutMode, label: "Gray" },
             ] as const
-          ).map(({ mode, label, swatch }) => (
+          ).map(({ mode, label }) => (
             <button
               key={mode}
               type="button"
               aria-pressed={lutMode === mode}
               onClick={() => setLutMode(mode)}
               className={cn(
-                "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12px] font-medium transition-colors cursor-pointer",
+                "inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-[12px] font-medium transition-colors cursor-pointer",
                 lutMode === mode
                   ? "bg-white/14 text-white shadow-sm"
                   : "text-white/56 hover:text-white/90",
               )}
             >
-              <span
-                aria-hidden="true"
-                className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/20"
-                style={{ background: swatch }}
-              />
               {label}
             </button>
           ))}
