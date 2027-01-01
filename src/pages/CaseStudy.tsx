@@ -1,10 +1,26 @@
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Mail } from "lucide-react"
 import { Link, Navigate, useParams } from "react-router-dom"
 import { PROJECTS } from "@/data/portfolio"
 import { ProjectVisual } from "@/components/ProjectVisual"
 import { ContactFooter } from "@/components/ContactFooter"
+
+const ThermalLutLab = lazy(() =>
+  import("@/components/labs/ThermalLutLab").then((m) => ({
+    default: m.ThermalLutLab,
+  })),
+)
+const AudioSpectrogramLab = lazy(() =>
+  import("@/components/labs/AudioSpectrogramLab").then((m) => ({
+    default: m.AudioSpectrogramLab,
+  })),
+)
+const RagChunkLab = lazy(() =>
+  import("@/components/labs/RagChunkLab").then((m) => ({
+    default: m.RagChunkLab,
+  })),
+)
 
 export function CaseStudy() {
   const { slug } = useParams<{ slug: string }>()
@@ -20,6 +36,10 @@ export function CaseStudy() {
 
   const project = PROJECTS[index]
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length]
+
+  const labFallback = (
+    <div className="surface-card h-[300px] animate-pulse p-6" />
+  )
 
   return (
     <main className="min-h-screen bg-[#050507] text-[#f4f4f6]">
@@ -104,6 +124,30 @@ export function CaseStudy() {
             </div>
           ))}
         </div>
+
+        {project.slug === "cardiac-thermal-vision" && (
+          <div className="mt-10">
+            <Suspense fallback={labFallback}>
+              <ThermalLutLab />
+            </Suspense>
+          </div>
+        )}
+
+        {project.slug === "mashnet" && (
+          <div className="mt-10">
+            <Suspense fallback={labFallback}>
+              <AudioSpectrogramLab />
+            </Suspense>
+          </div>
+        )}
+
+        {project.slug === "pramaandarshi" && (
+          <div className="mt-10">
+            <Suspense fallback={labFallback}>
+              <RagChunkLab />
+            </Suspense>
+          </div>
+        )}
 
         {project.status === "preprint" && (
           <div className="mt-5 flex items-start sm:items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[13.5px] text-zinc-300">

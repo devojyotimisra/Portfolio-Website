@@ -4,14 +4,18 @@ import {
   ArrowUpRight,
   Award,
   BadgeCheck,
+  Check,
   Code2,
+  Link2,
   Mail,
   Quote,
 } from "lucide-react"
+import { useSearchParams } from "react-router-dom"
 import hobbyGuitar from "@/assets/hobby-guitar.jpg"
 import hobbyUkulele from "@/assets/hobby-ukulele.jpg"
 import hobbyDaw from "@/assets/hobby-daw.jpg"
 import hobbyEsp32 from "@/assets/hobby-esp32.jpg"
+import { LiveActivity } from "@/components/LiveActivity"
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -53,8 +57,35 @@ const BEYOND_CODE_ITEMS = [
   },
 ]
 
+const VALID_TABS = ["honors", "certs", "refs", "stack"]
+
 export function AboutSection() {
   const [eduOpen, setEduOpen] = useState(false)
+  const [linkCopied, setLinkCopied] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const rawTab = searchParams.get("tab")
+  const activeTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : "honors"
+
+  const setActiveTab = (value: string) => {
+    const next = new URLSearchParams(searchParams)
+    if (value === "honors") next.delete("tab")
+    else next.set("tab", value)
+    setSearchParams(next, { replace: true })
+  }
+
+  const copyTabLink = async () => {
+    const url = new URL(window.location.href)
+    url.searchParams.set("tab", activeTab)
+    url.hash = "about"
+    try {
+      await navigator.clipboard.writeText(url.toString())
+      setLinkCopied(true)
+      window.setTimeout(() => setLinkCopied(false), 1800)
+    } catch {
+      return
+    }
+  }
 
   return (
     <section
@@ -167,8 +198,12 @@ export function AboutSection() {
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="surface-card p-6 sm:p-8"
         >
-          <Tabs defaultValue="honors" className="w-full">
-            <div className="flex flex-col gap-4 border-b border-white/[0.06] pb-5 md:flex-row md:items-center md:justify-between">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
+            <div className="flex flex-col gap-4 border-b border-white/[0.06] pb-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-white">
                   Credentials &amp; toolkit
@@ -178,24 +213,44 @@ export function AboutSection() {
                   and technical stack.
                 </p>
               </div>
-              <TabsList aria-label="Credentials and skills">
-                <TabsTrigger value="honors">
-                  <Award className="h-3.5 w-3.5" />
-                  Honors
-                </TabsTrigger>
-                <TabsTrigger value="certs">
-                  <BadgeCheck className="h-3.5 w-3.5" />
-                  Certs
-                </TabsTrigger>
-                <TabsTrigger value="refs">
-                  <Quote className="h-3.5 w-3.5" />
-                  Refs
-                </TabsTrigger>
-                <TabsTrigger value="stack">
-                  <Code2 className="h-3.5 w-3.5" />
-                  Stack
-                </TabsTrigger>
-              </TabsList>
+              <div className="flex flex-wrap items-center gap-2">
+                <TabsList aria-label="Credentials and skills">
+                  <TabsTrigger value="honors">
+                    <Award className="h-3.5 w-3.5" />
+                    Honors
+                  </TabsTrigger>
+                  <TabsTrigger value="certs">
+                    <BadgeCheck className="h-3.5 w-3.5" />
+                    Certs
+                  </TabsTrigger>
+                  <TabsTrigger value="refs">
+                    <Quote className="h-3.5 w-3.5" />
+                    Refs
+                  </TabsTrigger>
+                  <TabsTrigger value="stack">
+                    <Code2 className="h-3.5 w-3.5" />
+                    Stack
+                  </TabsTrigger>
+                </TabsList>
+                <button
+                  type="button"
+                  onClick={copyTabLink}
+                  aria-label="Copy link to current tab"
+                  className="btn-ghost inline-flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10.5px] cursor-pointer"
+                >
+                  {linkCopied ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-400" />
+                      <span className="text-emerald-300">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="h-3 w-3" />
+                      <span>Share tab</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             <TabsContent value="honors" className="pt-2">
@@ -330,6 +385,8 @@ export function AboutSection() {
             </TabsContent>
           </Tabs>
         </motion.div>
+
+        <LiveActivity />
 
         <motion.div
           initial={{ opacity: 0.9, y: 12 }}
